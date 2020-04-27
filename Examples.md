@@ -3,14 +3,14 @@
 A real quick example of the neural network can be seen in the case of the xOR-Problem. The following code describes a way way to visualize the Neural Network through the process of learning the exclusice or.
 
 ```java
-public class test {
+public class Test {
 
 	static NeuralNetwork nn;
 
 	static ImagePanel panel;
 
 	public static void main(String args[]) {
-		nn = new NeuralNetwork(2, 10, 1, 0.1);
+		nn = new NeuralNetwork(0.1, 2, 1, 10);
 		SwingUtilities.invokeLater(new Runnable() {
 
 			@Override
@@ -39,9 +39,11 @@ public class test {
 				int rand = (int) (Math.random() * targets.length);
 				nn.train(new double[][] { { targets[rand][0], targets[rand][1] } },
 						new double[][] { { targets[rand][2] } });
-				panel.setPic(nn.getSchemeImage());
+
+				// panel.setPic(nn.getSchemeImage()); // comment in to see the real process of the learning (much slower)
 
 				if (++counter % 1000 == 0) {
+					panel.setPic(nn.getSchemeImage()); // comment out and comment in the line above to see the network evolve really precise.
 					final int testSize = 500;
 					int correct = 0;
 
@@ -60,13 +62,15 @@ public class test {
 				}
 				if (counter % 10000 == 0)
 					System.out.println(counter + " samples done!");
+
 			}
+
 		});
 		timer.start();
 	}
 }
 ```
-To be able to plot compile the code the following class is needed as well:
+To be able to plot and compile the code, the following class is needed as well:
 
 ```java
 class ImagePanel extends JPanel {
@@ -107,3 +111,6 @@ With a target of 0.05 difference in the accuracy test and 20 hidden neurons I go
 
 With a target of 0.01 difference in the accuracy test and 20 hidden neurons I got 100% accuracy with 294000 samples:
 ![result](https://user-images.githubusercontent.com/32594337/80358268-6c266800-887c-11ea-8d42-76a23a771fc9.png)
+
+And last but not least using a Neural Network with two hidden layers speeds out the classic once really easy. With a target of 0.01 difference in the accuracy test and 5 and 3 hidden neurons in the layers, I got 100% accuracy with 86000 samples:
+![result](https://user-images.githubusercontent.com/32594337/80376458-211b4d80-889a-11ea-9772-cdf39a630910.png)
