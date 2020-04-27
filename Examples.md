@@ -101,3 +101,9 @@ After adding the needed imports and running the code one can see results like th
 ![result](https://user-images.githubusercontent.com/32594337/80353948-5e6de400-8876-11ea-9423-e0d8eaaca61c.png)
 
 This particular example in my case needed 410000 samples to get to 100% accuracy. Adjustments in the number of neurons or the learningrate might have a huge impact on the time needed to get to that accuracy. So it's most likely that there are much better arrangements that get much faster to better results. But nonetheless I'm pretty happy with what it turns out to become.
+
+With a target of 0.05 difference in the accuracy test and 20 hidden neurons I got 100% accuracy with 43000 samples:
+![result](https://user-images.githubusercontent.com/32594337/80356369-a93d2b00-8879-11ea-884b-a1166f5b45ec.png)
+
+With a target of 0.01 difference in the accuracy test and 20 hidden neurons I got 100% accuracy with 294000 samples:
+![result](https://user-images.githubusercontent.com/32594337/80358268-6c266800-887c-11ea-8d42-76a23a771fc9.png)
